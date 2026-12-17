@@ -1,0 +1,28 @@
+# Secrets: never commit (they cost points)
+.env
+*.pem
+*.key
+credentials*
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+# Ansible generated inventory (built from terraform output)
+infra/ansible/inventory/hosts*
+# Node
+node_modules/
+npm-debug.log*
+coverage/
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

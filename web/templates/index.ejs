@@ -1,0 +1,17 @@
+<%- include('partials/header', { title: 'Upcoming events' }) %>
+<h1>Upcoming events</h1>
+
+<% if (events.length === 0) { %>
+  <p class="muted">No upcoming events yet. <a href="/admin">Create one</a>.</p>
+<% } else { %>
+  <ul class="cards">
+    <% events.forEach(function (e) { %>
+      <li class="card">
+        <h2><a href="/events/<%= e.id %>"><%= e.title %></a></h2>
+        <p class="meta"><%= formatDate(e.date) %> · <%= e.location %></p>
+        <p class="meta"><%= e.registered || 0 %> / <%= e.capacity %> registered</p>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+<%- include('partials/footer') %>

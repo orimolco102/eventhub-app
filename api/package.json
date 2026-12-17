@@ -2,10 +2,22 @@
   "name": "eventhub-api",
   "version": "1.0.0",
   "private": true,
-  "main": "app.js",
+  "main": "server.js",
   "scripts": {
-    "start": "node app.js",
+    "start": "node server.js",
     "test": "jest"
   },
-  "dependencies": {}
+  "dependencies": {
+    "express": "^4.22.3",
+    "mongodb": "^6.22.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "mongodb-memory-server": "^10.4.3",
+    "supertest": "^7.3.2"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testTimeout": 30000
+  }
 }

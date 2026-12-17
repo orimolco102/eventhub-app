@@ -1,0 +1,23 @@
+<%- include('partials/header', { title: 'Attendees' }) %>
+<p><a href="/admin">&larr; Admin</a></p>
+<h1><%= event.title %></h1>
+<p class="meta"><%= formatDate(event.date) %> · <%= attendees.length %> / <%= event.capacity %> registered</p>
+
+<% if (attendees.length === 0) { %>
+  <p class="muted">Nobody has registered yet.</p>
+<% } else { %>
+  <table>
+    <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Registered at</th></tr></thead>
+    <tbody>
+      <% attendees.forEach(function (a, i) { %>
+        <tr>
+          <td><%= i + 1 %></td>
+          <td><%= a.name %></td>
+          <td><%= a.email %></td>
+          <td><%= formatDate(a.registered_at) %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('partials/footer') %>

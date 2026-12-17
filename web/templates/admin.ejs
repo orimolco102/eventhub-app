@@ -1,0 +1,47 @@
+<%- include('partials/header', { title: 'Admin' }) %>
+<h1>Admin</h1>
+
+<% if (created) { %><p class="alert ok">Event created.</p><% } %>
+<% if (error) { %><p class="alert err"><%= error %></p><% } %>
+
+<form class="form" method="post" action="/admin/events">
+  <h2>Create event</h2>
+  <label>Title
+    <input name="title" required maxlength="150" value="<%= form.title || '' %>">
+  </label>
+  <label>Description
+    <textarea name="description" rows="3" maxlength="2000"><%= form.description || '' %></textarea>
+  </label>
+  <label>Location
+    <input name="location" required maxlength="150" value="<%= form.location || '' %>">
+  </label>
+  <div class="row">
+    <label>Date and time
+      <input name="date" type="datetime-local" required value="<%= form.date || '' %>">
+    </label>
+    <label>Capacity
+      <input name="capacity" type="number" min="1" required value="<%= form.capacity || '' %>">
+    </label>
+  </div>
+  <button type="submit">Create event</button>
+</form>
+
+<h2>All events</h2>
+<% if (events.length === 0) { %>
+  <p class="muted">No events yet.</p>
+<% } else { %>
+  <table>
+    <thead><tr><th>Event</th><th>Date</th><th>Registered</th><th></th></tr></thead>
+    <tbody>
+      <% events.forEach(function (e) { %>
+        <tr>
+          <td><a href="/events/<%= e.id %>"><%= e.title %></a></td>
+          <td><%= formatDate(e.date) %></td>
+          <td><%= e.registered || 0 %> / <%= e.capacity %></td>
+          <td><a href="/admin/events/<%= e.id %>/attendees">Attendees</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('partials/footer') %>

@@ -1,9 +1,9 @@
 services:
   mongo:
-    image: mongo:latest
+    image: mongo:7
     container_name: mongo
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
     volumes:
       - mongo-data:/data/db
     healthcheck:
@@ -16,7 +16,7 @@ services:
     build: ./api
     container_name: api-local
     environment:
-      MONGO_URL: ${MONGO_URI:-mongodb://mongo:27017/eventhub}
+      MONGO_URL: ${MONGO_URL:-mongodb://mongo:27017/eventhub}
     ports:
       - "5000:5000"
     depends_on:
@@ -27,6 +27,8 @@ services:
   web:
     build: ./web
     container_name: web-local
+    environment:
+      - API_URL=http://api:5000
     ports:
       - "3000:3000"
     depends_on:

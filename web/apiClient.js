@@ -6,6 +6,7 @@
 //   GET  /events                  -> 200 [ Event, ... ]
 //   POST /events                  body: { title, description, location, date, capacity }
 //                                 -> 201 Event          | 400 { error }
+//   DELETE /events/:id            -> 204 (also deletes its registrations) | 404 { error }
 //   POST /events/:id/register     body: { name, email }
 //                                 -> 201 Registration   | 400/404/409 { error }
 //   GET  /events/:id/attendees    -> 200 [ Registration, ... ] | 404 { error }
@@ -49,6 +50,7 @@ module.exports = {
   ApiError,
   listEvents: () => request('GET', '/events'),
   createEvent: (event) => request('POST', '/events', event),
+  deleteEvent: (eventId) => request('DELETE', `/events/${encodeURIComponent(eventId)}`),
   register: (eventId, person) =>
     request('POST', `/events/${encodeURIComponent(eventId)}/register`, person),
   listAttendees: (eventId) =>

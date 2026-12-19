@@ -5,9 +5,6 @@
 <p><%= event.description %></p>
 <p class="meta"><%= event.registered || 0 %> / <%= event.capacity %> registered</p>
 
-<% if (success) { %>
-  <p class="alert ok">You're registered! See you there.</p>
-<% } %>
 <% if (error) { %>
   <p class="alert err"><%= error %></p>
 <% } %>

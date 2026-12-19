@@ -137,6 +137,17 @@ function buildApp(db) {
     res.json(docs.map(toRegistration));
   }));
 
+  // Delete an event together with its registrations.
+  app.delete('/events/:id', wrap(async (req, res) => {
+    const eventId = parseId(req.params.id);
+    const result = eventId && (await events.deleteOne({ _id: eventId }));
+    if (!result || result.deletedCount === 0) {
+      return res.status(404).json({ error: 'event not found' });
+    }
+    await registrations.deleteMany({ event_id: eventId });
+    res.status(204).end();
+  }));
+
   app.use((req, res) => res.status(404).json({ error: 'not found' }));
 
   // eslint-disable-next-line no-unused-vars

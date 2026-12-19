@@ -17,9 +17,17 @@ a { color: #4f46e5; }
 .form label { display: grid; gap: 4px; font-size: 14px; }
 .form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 input, textarea { font: inherit; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
-button { font: inherit; padding: 10px; border: 0; border-radius: 6px; background: #4f46e5;
-         color: #fff; cursor: pointer; }
-button:hover { background: #4338ca; }
+button, .btn { display: inline-block; font: inherit; padding: 10px 16px; border: 0; border-radius: 6px;
+               background: #4f46e5; color: #fff; cursor: pointer; text-decoration: none; }
+button:hover, .btn:hover { background: #4338ca; }
+.btn.small { padding: 5px 10px; font-size: 14px; line-height: 1.5; }
+.btn.danger { background: #dc2626; }
+.btn.danger:hover { background: #b91c1c; }
+.empty { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 32px; text-align: center; }
+.actions { display: flex; gap: 8px; justify-content: flex-end; }
+.expander { margin: 16px 0; }
+.expander summary { list-style: none; } /* hide the default arrow */
+.expander summary::-webkit-details-marker { display: none; }
 .alert { padding: 10px 12px; border-radius: 6px; }
 .alert.ok { background: #dcfce7; color: #166534; }
 .alert.err { background: #fee2e2; color: #991b1b; }

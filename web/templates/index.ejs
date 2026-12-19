@@ -1,8 +1,15 @@
 <%- include('partials/header', { title: 'Upcoming events' }) %>
 <h1>Upcoming events</h1>
 
+<% if (registered) { %>
+  <p class="alert ok">You're registered! See you there.</p>
+<% } %>
+
 <% if (events.length === 0) { %>
-  <p class="muted">No upcoming events yet. <a href="/admin">Create one</a>.</p>
+  <div class="empty">
+    <p class="muted">No upcoming events yet.</p>
+    <a class="btn" href="/admin?new=1">Add new event</a>
+  </div>
 <% } else { %>
   <ul class="cards">
     <% events.forEach(function (e) { %>

@@ -172,3 +172,26 @@ describe('GET /events/:id/attendees', () => {
     expect(res.status).toBe(404);
   });
 });
+
+describe('DELETE /events/:id', () => {
+  test('deletes the event and only its own registrations', async () => {
+    const { body: event } = await createEvent();
+    const { body: other } = await createEvent({ title: 'Keep me' });
+    const person = { name: 'A', email: 'a@x.com' };
+    await request(app).post(`/events/${event.id}/register`).send(person);
+    await request(app).post(`/events/${other.id}/register`).send(person);
+
+    const res = await request(app).delete(`/events/${event.id}`);
+    expect(res.status).toBe(204);
+
+    const { body: events } = await request(app).get('/events');
+    expect(events.map((e) => e.title)).toEqual(['Keep me']);
+    const left = await db.collection('registrations').find().toArray();
+    expect(left.map((r) => r.event_id.toString())).toEqual([other.id]);
+  });
+
+  test.each(['000000000000000000000000', 'not-an-id'])('returns 404 for unknown event %s', async (id) => {
+    const res = await request(app).delete(`/events/${id}`);
+    expect(res.status).toBe(404);
+  });
+});

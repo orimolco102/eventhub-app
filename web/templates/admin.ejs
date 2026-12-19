@@ -2,10 +2,12 @@
 <h1>Admin</h1>
 
 <% if (created) { %><p class="alert ok">Event created.</p><% } %>
+<% if (deleted) { %><p class="alert ok">Event deleted.</p><% } %>
 <% if (error) { %><p class="alert err"><%= error %></p><% } %>
 
+<details class="expander" <%= formOpen ? 'open' : '' %>>
+<summary class="btn">Add new event</summary>
 <form class="form" method="post" action="/admin/events">
-  <h2>Create event</h2>
   <label>Title
     <input name="title" required maxlength="150" value="<%= form.title || '' %>">
   </label>
@@ -25,6 +27,7 @@
   </div>
   <button type="submit">Create event</button>
 </form>
+</details>
 
 <h2>All events</h2>
 <% if (events.length === 0) { %>
@@ -38,7 +41,13 @@
           <td><a href="/events/<%= e.id %>"><%= e.title %></a></td>
           <td><%= formatDate(e.date) %></td>
           <td><%= e.registered || 0 %> / <%= e.capacity %></td>
-          <td><a href="/admin/events/<%= e.id %>/attendees">Attendees</a></td>
+          <td class="actions">
+            <a class="btn small" href="/admin/events/<%= e.id %>/attendees">Attendees</a>
+            <form method="post" action="/admin/events/<%= e.id %>/delete"
+                  onsubmit="return confirm('Delete this event and all its registrations?')">
+              <button class="btn small danger" type="submit">Delete</button>
+            </form>
+          </td>
         </tr>
       <% }) %>
     </tbody>

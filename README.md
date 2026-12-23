@@ -8,4 +8,4 @@
 - Open ports and why
 - How the pipeline works, step by step
 - AWS cost
-- Team: who did what
+

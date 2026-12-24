@@ -1,0 +1,56 @@
+resource "aws_key_pair" "ssh_key" {
+  key_name   = "${var.project_name}-key"
+  public_key = file(pathexpand(var.ssh_public_key_path))
+}
+
+data "aws_ami" "ubuntu" {
+  most_recent = true
+  owners      = ["099720109477"] # Canonical
+
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
+  }
+}
+
+resource "aws_instance" "jenkins" {
+  ami                         = data.aws_ami.ubuntu.id
+  instance_type               = var.jenkins_instance_type
+  subnet_id                   = aws_subnet.main.id
+  key_name                    = aws_key_pair.ssh_key.key_name
+  associate_public_ip_address = true
+
+  vpc_security_group_ids = [
+    aws_security_group.jenkins.id,
+  ]
+
+  root_block_device {
+    volume_size = var.root_volume_size
+    volume_type = var.root_block_type
+  }
+
+  tags = {
+    Name = "${var.project_name}-jenkins"
+  }
+}
+
+resource "aws_instance" "k3s" {
+  ami                         = data.aws_ami.ubuntu.id
+  instance_type               = var.k3s_instance_type
+  subnet_id                   = aws_subnet.main.id
+  key_name                    = aws_key_pair.ssh_key.key_name
+  associate_public_ip_address = true
+
+  vpc_security_group_ids = [
+    aws_security_group.k3s.id,
+  ]
+
+  root_block_device {
+    volume_size = var.root_volume_size
+    volume_type = var.root_block_type
+  }
+
+  tags = {
+    Name = "${var.project_name}-k3s"
+  }
+}

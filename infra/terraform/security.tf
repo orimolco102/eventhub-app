@@ -67,5 +67,5 @@ resource "aws_vpc_security_group_egress_rule" "jenkins_outbound" {
   #defines the jenkins outbound rule for the network. This rule allows all outbound traffic from the jenkins security group to any destination
   security_group_id = aws_security_group.jenkins.id
   ip_protocol       = "-1"
-  cidr_ipv4         = "0.0.0.0/0" 
+  cidr_ipv4         = "0.0.0.0/0"
 }

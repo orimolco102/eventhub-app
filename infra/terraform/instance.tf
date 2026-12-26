@@ -56,14 +56,43 @@ resource "aws_instance" "k3s" {
 }
 
 resource "aws_ecr_repository" "eventhub-web" {
-  name = "web-ECR"
+  name                 = "${var.project_name}-web"
   image_tag_mutability = "MUTABLE"
-  force_delete = true
+  force_delete         = true
 
 }
 
 resource "aws_ecr_repository" "eventhub-api" {
-  name = "api-ECR"
+  name                 = "${var.project_name}-api"
   image_tag_mutability = "MUTABLE"
-  force_delete = true
+  force_delete         = true
+}
+
+locals {
+  ecr_cleanup_policy = jsonencode({
+    rules = [
+      {
+        rulePriority = 1
+        description  = "Keep only the last 10 images"
+        selection = {
+          tagStatus   = "any"
+          countType   = "imageCountMoreThan"
+          countNumber = 10
+        }
+        action = {
+          type = "expire"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_ecr_lifecycle_policy" "web_cleanup_policy" {
+  repository = aws_ecr_repository.eventhub-web.name
+  policy     = local.ecr_cleanup_policy
+}
+
+resource "aws_ecr_lifecycle_policy" "api_cleanup_policy" {
+  repository = aws_ecr_repository.eventhub-api.name
+  policy     = local.ecr_cleanup_policy
 }

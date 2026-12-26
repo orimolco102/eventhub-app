@@ -39,7 +39,7 @@ variable "k3s_instance_type" {
   description = "k3s instance type"
   type        = string
   #this type is large and costly
-  default     = "m7i-flex.large"
+  default = "m7i-flex.large"
 }
 
 variable "root_volume_size" {

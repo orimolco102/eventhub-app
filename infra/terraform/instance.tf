@@ -54,3 +54,16 @@ resource "aws_instance" "k3s" {
     Name = "${var.project_name}-k3s"
   }
 }
+
+resource "aws_ecr_repository" "eventhub-web" {
+  name = "web-ECR"
+  image_tag_mutability = "MUTABLE"
+  force_delete = true
+
+}
+
+resource "aws_ecr_repository" "eventhub-api" {
+  name = "api-ECR"
+  image_tag_mutability = "MUTABLE"
+  force_delete = true
+}

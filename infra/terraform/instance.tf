@@ -19,6 +19,7 @@ resource "aws_instance" "jenkins" {
   subnet_id                   = aws_subnet.main.id
   key_name                    = aws_key_pair.ssh_key.key_name
   associate_public_ip_address = true
+  iam_instance_profile        = aws_iam_instance_profile.jenkins.name
 
   vpc_security_group_ids = [
     aws_security_group.jenkins.id,
@@ -40,6 +41,12 @@ resource "aws_instance" "k3s" {
   subnet_id                   = aws_subnet.main.id
   key_name                    = aws_key_pair.ssh_key.key_name
   associate_public_ip_address = true
+  iam_instance_profile        = aws_iam_instance_profile.k3s.name
+
+  metadata_options {
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 2
+  }
 
   vpc_security_group_ids = [
     aws_security_group.k3s.id,

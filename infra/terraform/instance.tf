@@ -103,3 +103,17 @@ resource "aws_ecr_lifecycle_policy" "api_cleanup_policy" {
   repository = aws_ecr_repository.eventhub-api.name
   policy     = local.ecr_cleanup_policy
 }
+
+resource "local_file" "ansible_inventory" {
+  filename        = "${path.module}/../ansible/inventory/hosts.ini"
+  file_permission = "0644"
+
+  content = <<-EOT
+    [jenkins]
+    ${aws_instance.jenkins.public_ip} ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/eventhub
+
+    [k3s]
+    ${aws_instance.k3s.public_ip} ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/eventhub
+
+  EOT
+}

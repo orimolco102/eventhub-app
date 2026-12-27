@@ -51,7 +51,7 @@ resource "aws_iam_role_policy" "k3s_backups" {
       {
         Effect   = "Allow"
         Action   = ["s3:ListBucket"]
-        Resource = "aws_s3_bucket.s3-backups.arn"
+        Resource = aws_s3_bucket.s3-backups.arn
       },
       {
         Effect   = "Allow"

@@ -33,6 +33,10 @@ resource "aws_instance" "jenkins" {
   tags = {
     Name = "${var.project_name}-jenkins"
   }
+
+  lifecycle {
+    ignore_changes = [ ami ]
+  }
 }
 
 resource "aws_instance" "k3s" {
@@ -61,6 +65,8 @@ resource "aws_instance" "k3s" {
     Name = "${var.project_name}-k3s"
   }
 }
+
+# creates the ECR in aws so i can have a repository.
 
 resource "aws_ecr_repository" "eventhub-web" {
   name                 = "${var.project_name}-web"
@@ -103,6 +109,8 @@ resource "aws_ecr_lifecycle_policy" "api_cleanup_policy" {
   repository = aws_ecr_repository.eventhub-api.name
   policy     = local.ecr_cleanup_policy
 }
+
+#gives the hosts.ini to ansible so it can have the new ip every time i use terraform apply.
 
 resource "local_file" "ansible_inventory" {
   filename        = "${path.module}/../ansible/inventory/hosts.ini"

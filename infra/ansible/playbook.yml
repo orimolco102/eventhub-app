@@ -10,3 +10,9 @@
   roles:
     - docker
     - jenkins
+
+- name: set up k3s
+  hosts: k3s
+  become: true
+  roles:
+    - k3s

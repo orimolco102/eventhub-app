@@ -1,0 +1,19 @@
+- name: download k3s with script
+  ansible.builtin.get_url:
+    url: https://get.k3s.io
+    dest: /usr/local/bin/k3s-install.sh
+    mode: "0755"
+
+- name: install k3s
+  ansible.builtin.command:
+    cmd: /usr/local/bin/k3s-install.sh
+    creates: /usr/local/bin/k3s
+  environment:
+    INSTALL_K3S_VERSION: "{{ k3s_version }}"
+
+- name: start and enable k3s service
+  ansible.builtin.service:
+    name: k3s
+    state: started
+    enabled: true
+

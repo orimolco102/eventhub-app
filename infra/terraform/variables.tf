@@ -31,8 +31,7 @@ variable "ssh_public_key_path" {
 variable "jenkins_instance_type" {
   description = "jenkins instance type"
   type        = string
-  #testing if micro is enough for jenkins. if not, i will use t3.medium
-  default = "t3.micro"
+  default = "c7i-flex.large"
 }
 
 variable "k3s_instance_type" {

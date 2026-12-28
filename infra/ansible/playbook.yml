@@ -1,0 +1,12 @@
+- name: Prepare all servers
+  hosts: all
+  become: true
+  roles:
+    - common
+
+- name: Set up jenkins server
+  hosts: jenkins
+  become: true
+  roles:
+    - docker
+    - jenkins

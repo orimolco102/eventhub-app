@@ -44,7 +44,7 @@ pipeline {
       }
       steps {
         sh '''
-          ACCOUNT_ID=$(aws sts get-caller-identity --quary Account --output text)
+          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
           // gets the account id with the getcaller
           REGISTRY="$ACCOUT_ID.dkr.ecr$AWS_REGION.amazonaws.com"
           // sets a password

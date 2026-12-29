@@ -5,6 +5,9 @@ pipeline {
     timeout(time: 20, unit: 'MINUTES')
     disableConcurrentBuilds()
   }
+  environment {
+    AWS_REGION = 'eu-central-1'
+  }
 
   stages {
     stage('Test API') {
@@ -32,6 +35,27 @@ pipeline {
           docker build -t eventhub-app-api:${GIT_COMMIT} api
         '''
         
+      }
+    }
+
+    stage('push to ECR') {
+      when {
+        branch 'main'
+      }
+      steps {
+        sh '''
+          ACCOUNT_ID=$(aws sts get-caller-identity --quary Account --output text)
+          // gets the account id with the getcaller
+          REGISTRY="$ACCOUT_ID.dkr.ecr$AWS_REGION.amazonaws.com"
+          // sets a password
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
+
+          docker tag "eventhub-app-web:$GIT_COMMIT" "REGISTRY/eventhub-app-web:$GIT_COMMIT"
+          docker push "REGISTRY/eventhub-app-web:$GIT_COMMIT"
+
+          docker tag "eventhub-app-api:$GIT_COMMIT" "REGISTRY/eventhub-app-api:$GIT_COMMIT"
+          docker push "REGISTRY/eventhub-app-api:$GIT_COMMIT"
+          '''
       }
     }
   }

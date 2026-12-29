@@ -30,8 +30,22 @@
     append: true
   notify: Restart Jenkins
 
+- name: Download and unpack the AWS CLI
+  ansible.builtin.unarchive:
+    src: https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
+    dest: /opt
+    remote_src: true
+    creates: /opt/aws/install
+    
+- name: install AWS CLI
+  ansible.builtin.command:
+    cmd: /opt/aws/install
+    creates: /usr/local/bin/aws
+
 - name: start and enable Jenkins
   ansible.builtin.service:
     name: jenkins
     state: started
     enabled: true
+
+

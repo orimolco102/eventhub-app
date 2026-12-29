@@ -55,6 +55,7 @@ pipeline {
 
           docker tag "eventhub-app-api:$GIT_COMMIT" "REGISTRY/eventhub-app-api:$GIT_COMMIT"
           docker push "REGISTRY/eventhub-app-api:$GIT_COMMIT"
+          '''
       }
     }
   }

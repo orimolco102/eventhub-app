@@ -27,10 +27,10 @@ pipeline {
 
     stage('Build images') {
       steps {
-        sh '''
+        sh '
           docker build -t eventhub-app-web:${GIT_COMMIT} web
           docker build -t eventhub-app-api:${GIT_COMMIT} api
-        '''
+        '
         
       }
     }

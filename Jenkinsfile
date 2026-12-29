@@ -45,16 +45,16 @@ pipeline {
       steps {
         sh '''
           ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-          // gets the account id with the getcaller
-          REGISTRY="$ACCOUT_ID.dkr.ecr$AWS_REGION.amazonaws.com"
-          // sets a password
+          # gets the account id with the getcaller
+          REGISTRY="$ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com"
+          # sets a password
           aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
 
-          docker tag "eventhub-app-web:$GIT_COMMIT" "REGISTRY/eventhub-app-web:$GIT_COMMIT"
-          docker push "REGISTRY/eventhub-app-web:$GIT_COMMIT"
+          docker tag "eventhub-app-web:$GIT_COMMIT" "$REGISTRY/eventhub-app-web:$GIT_COMMIT"
+          docker push "$REGISTRY/eventhub-app-web:$GIT_COMMIT"
 
-          docker tag "eventhub-app-api:$GIT_COMMIT" "REGISTRY/eventhub-app-api:$GIT_COMMIT"
-          docker push "REGISTRY/eventhub-app-api:$GIT_COMMIT"
+          docker tag "eventhub-app-api:$GIT_COMMIT" "$REGISTRY/eventhub-app-api:$GIT_COMMIT"
+          docker push "$REGISTRY/eventhub-app-api:$GIT_COMMIT"
           '''
       }
     }

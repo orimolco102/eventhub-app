@@ -48,7 +48,7 @@ pipeline {
           ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
           # gets the account id with the getcaller
           REGISTRY="$ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com"
-          # logs docker into ecr
+          # logs docker in to ecr
           aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
 
           docker tag "eventhub-app-web:$GIT_COMMIT" "$REGISTRY/eventhub-app-web:$GIT_COMMIT"

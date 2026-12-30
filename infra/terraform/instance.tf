@@ -35,7 +35,7 @@ resource "aws_instance" "jenkins" {
   }
 
   lifecycle {
-    ignore_changes = [ ami, associate_public_ip_address ]
+    ignore_changes = [ami, associate_public_ip_address]
   }
 }
 
@@ -81,6 +81,12 @@ resource "aws_ecr_repository" "eventhub-api" {
   force_delete         = true
 }
 
+resource "aws_ecr_repository" "eventhub-backup" {
+  name                 = "${var.project_name}-backup"
+  image_tag_mutability = "MUTABLE"
+  force_delete         = true
+}
+
 locals {
   ecr_cleanup_policy = jsonencode({
     rules = [
@@ -107,6 +113,11 @@ resource "aws_ecr_lifecycle_policy" "web_cleanup_policy" {
 
 resource "aws_ecr_lifecycle_policy" "api_cleanup_policy" {
   repository = aws_ecr_repository.eventhub-api.name
+  policy     = local.ecr_cleanup_policy
+}
+
+resource "aws_ecr_lifecycle_policy" "backup_cleanup_policy" {
+  repository = aws_ecr_repository.eventhub-backup.name
   policy     = local.ecr_cleanup_policy
 }
 

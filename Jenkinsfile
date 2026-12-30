@@ -33,6 +33,7 @@ pipeline {
         sh '''
           docker build -t eventhub-app-web:${GIT_COMMIT} web
           docker build -t eventhub-app-api:${GIT_COMMIT} api
+          docker build -t eventhub-app-backup:${GIT_COMMIT} backup
         '''
         
       }
@@ -56,6 +57,10 @@ pipeline {
 
           docker tag "eventhub-app-api:$GIT_COMMIT" "$REGISTRY/eventhub-app-api:$GIT_COMMIT"
           docker push "$REGISTRY/eventhub-app-api:$GIT_COMMIT"
+
+          docker tag "eventhub-app-backup:$GIT_COMMIT" "$REGISTRY/eventhub-app-backup:$GIT_COMMIT"
+          docker push "$REGISTRY/eventhub-app-backup:$GIT_COMMIT"
+
           docker logout "$REGISTRY"
           '''
       }

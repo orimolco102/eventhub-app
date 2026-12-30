@@ -56,6 +56,7 @@ pipeline {
 
           docker tag "eventhub-app-api:$GIT_COMMIT" "$REGISTRY/eventhub-app-api:$GIT_COMMIT"
           docker push "$REGISTRY/eventhub-app-api:$GIT_COMMIT"
+          docker logout "$REGISTRY"
           '''
       }
     }
@@ -65,7 +66,7 @@ pipeline {
         branch 'main'
       }
       steps {
-          withCredentials([gitUsernamePassword(credentialsId: 'github-gitops-repo')]) {
+          withCredentials([gitUsernamePassword(credentialsId: 'github-gitops')]) {
             sh '''
               set -u
               rm -rf gitops

@@ -44,10 +44,11 @@ pipeline {
       }
       steps {
         sh '''
+          set -u
           ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
           # gets the account id with the getcaller
           REGISTRY="$ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com"
-          # sets a password
+          # logs docker into ecr
           aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
 
           docker tag "eventhub-app-web:$GIT_COMMIT" "$REGISTRY/eventhub-app-web:$GIT_COMMIT"
@@ -56,6 +57,32 @@ pipeline {
           docker tag "eventhub-app-api:$GIT_COMMIT" "$REGISTRY/eventhub-app-api:$GIT_COMMIT"
           docker push "$REGISTRY/eventhub-app-api:$GIT_COMMIT"
           '''
+      }
+    }
+
+    stage('update gitops repo') {
+      when {
+        branch 'main'
+      }
+      steps {
+          withCredentials([gitUsernamePassword(credentialsId: 'github-gitops-repo')]) {
+            sh '''
+              set -u
+              rm -rf gitops
+              git clone https://github.com/orimolco102/eventhub-gitops.git gitops
+              cd gitops
+
+              sed -i "s/newTag: .*/newTag: \\"$GIT_COMMIT\\"/" k8s/kustomization.yaml
+
+              git config user.name "jenkins"
+              git config user.email "jenkins@eventhub.local"
+
+              git add .
+              git diff --cached --quiet || git commit -m "Deploy $GIT_COMMIT"
+              git push origin main
+            '''
+          
+        }
       }
     }
   }
